@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { cn } from "../lib/utils";
 import { Instagram, Facebook, Youtube, Music2, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import logoUrl from "src/pages/JK LOGO - Website.png";
+import logoUrl from "../pages/jacobkoopmanlogo.png";
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);

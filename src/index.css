@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import "tailwindcss";
+
+::-webkit-scrollbar {
+  display: none;
+  width: 0px;
+  height: 0px;
+  background: transparent;
+}
+* {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none;    /* Firefox */
+}
+
+/* Global Shift for Mobile Notification Bar above embedded mini player */
+body.has-mini-player .mobile-notification-bar {
+  transform: translateY(-46px);
+}
+body.has-mini-player:has(.mini-player-minimized) .mobile-notification-bar {
+  transform: translateY(-46px); /* Keeps it just above the title bar */
+}
+

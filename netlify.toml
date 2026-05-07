@@ -3,6 +3,9 @@
   command = "npm run build"
   functions = "netlify/functions"
 
+[[plugins]]
+  package = "netlify-plugin-formspree"
+
 [[redirects]]
   from = "/api/twitch/status"
   to = "/.netlify/functions/twitchStatus"

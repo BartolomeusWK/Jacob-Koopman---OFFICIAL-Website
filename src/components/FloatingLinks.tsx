@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { Youtube } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { usePlayer } from "../contexts/PlayerContext";
 
 export function FloatingLinks({ activeSection }: { activeSection?: string }) {
   const [isOrbiting, setIsOrbiting] = useState(false);
+  const { openPrompt } = usePlayer();
 
   useEffect(() => {
     const orbitInterval = setInterval(() => {
@@ -25,17 +27,18 @@ export function FloatingLinks({ activeSection }: { activeSection?: string }) {
           className="fixed left-4 md:left-6 top-1/2 -translate-y-1/2 flex flex-col gap-12 lg:gap-16 z-40 hidden lg:flex"
         >
           <div className="relative">
-            <a 
-              href="https://www.twitch.tv/jakumaru/schedule" 
-              target="_blank" 
-              rel="noreferrer"
-              className="group relative flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/40 backdrop-blur-md border border-white/10 hover:border-red-500/50 hover:bg-black/60 transition-all duration-300 z-10"
+            <button 
+              onClick={(e) => {
+                e.preventDefault();
+                openPrompt("Chats & Tunes", "Twitch", "https://www.twitch.tv/jakumaru/schedule");
+              }}
+              className="group relative flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/40 backdrop-blur-md border border-white/10 hover:border-red-500/50 hover:bg-black/60 transition-all duration-300 z-10 cursor-pointer"
             >
               <div className={`w-3 h-3 md:w-4 md:h-4 rounded-full transition-all duration-300 ${isOrbiting ? 'bg-red-600 animate-pulse group-hover:bg-red-500 shadow-[0_0_8px_rgba(220,38,38,0.8)]' : 'bg-white/70 group-hover:bg-white'}`} />
               <span className="absolute left-12 md:left-14 bg-black/80 text-white text-xs px-3 py-1.5 rounded opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10 font-mono uppercase tracking-widest">
                 Chats & Tunes
               </span>
-            </a>
+            </button>
 
             {/* Orbiting Text Animation */}
             <AnimatePresence>

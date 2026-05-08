@@ -12,9 +12,9 @@ import { Contact } from "./pages/Contact";
 import { Bio } from "./pages/Bio";
 import { Music } from "./pages/Music";
 import { PageBackground } from "./components/PageBackground";
-import { TwitchIntegration } from "./components/TwitchIntegration";
 import { ChevronUp, ChevronDown, ChevronsUp, ChevronsDown, X, Info } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { PlayerProvider } from "./contexts/PlayerContext";
 
 function PopupBlockerToast() {
   const [isVisible, setIsVisible] = useState(false);
@@ -62,6 +62,14 @@ function PopupBlockerToast() {
 }
 
 export default function App() {
+  return (
+    <PlayerProvider>
+      <AppContent />
+    </PlayerProvider>
+  );
+}
+
+function AppContent() {
   const mainRef = useRef<HTMLElement>(null);
   const [activeSection, setActiveSection] = useState<string>('home');
 
@@ -124,7 +132,6 @@ export default function App() {
   return (
     <div className="relative bg-black text-slate-50 font-sans selection:bg-teal-700/50 h-screen w-full overflow-hidden">
       <PopupBlockerToast />
-      <TwitchIntegration />
       <Navigation />
       <FloatingLinks activeSection={activeSection} />
       <MobileNotificationBar activeSection={activeSection} />

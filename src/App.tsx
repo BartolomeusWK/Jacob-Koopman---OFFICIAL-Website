@@ -73,17 +73,27 @@ function AppContent() {
   const mainRef = useRef<HTMLElement>(null);
   const [activeSection, setActiveSection] = useState<string>('home');
 
-  useEffect(() => {
-    // Scroll to home section on initial load to hide Bio at the top
-    if (!window.location.hash) {
-      const scrollTimeout = setTimeout(() => {
-        const homeEl = document.getElementById("home");
-        if (homeEl && mainRef.current) {
-          mainRef.current.scrollTo({ top: homeEl.offsetTop, behavior: "instant" });
-        }
-      }, 50);
-      return () => clearTimeout(scrollTimeout);
+  React.useLayoutEffect(() => {
+    // Force direct scroll to home section on mount BEFORE browser paints
+    if (!window.location.hash && mainRef.current) {
+      const homeEl = document.getElementById("home");
+      if (homeEl) {
+        // Direct assignment to scrollTop often works better than scrollTo on initial load with scroll snapping
+        mainRef.current.scrollTop = homeEl.offsetTop;
+      }
     }
+    
+    // Also attach a fallback handler just in case the browser resets it (common with older iOS Safari snapping)
+    const fallbackTimeout = setTimeout(() => {
+      if (!window.location.hash && mainRef.current) {
+         const homeEl = document.getElementById("home");
+         if (homeEl && mainRef.current.scrollTop < homeEl.offsetTop / 2) {
+            mainRef.current.scrollTo({ top: homeEl.offsetTop, behavior: "instant" });
+         }
+      }
+    }, 100);
+
+    return () => clearTimeout(fallbackTimeout);
   }, []);
 
   useEffect(() => {

@@ -13,6 +13,21 @@
   force = true
 
 [[redirects]]
+  from = "/downloads/disguises"
+  to = "https://drive.google.com/uc?export=download&id=1PL2f2nx-WHGmTIkCL6VgbmAJS5Y_adZp"
+  status = 302
+
+[[redirects]]
+  from = "/downloads/silhouettes"
+  to = "https://drive.google.com/uc?export=download&id=1kP-qDsSSCQDEPFtywUDjK4nkrSnMnvu8"
+  status = 302
+
+[[redirects]]
+  from = "/downloads/mirages"
+  to = "https://drive.google.com/uc?export=download&id=1Z5Zhq3FXSUxQ5W1jpAZk93GQJw8RrLRP"
+  status = 302
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
